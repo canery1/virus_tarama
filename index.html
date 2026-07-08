@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VİRÜS TARAMA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main" >
+        <div class="main-title">
+            <p>GÜVENLİ VİRÜS TARAMA</p>
+        </div>
+        <div class="card-body">
+            <p class="info-text">Lütfen tarama yapmak istediğiniz dosyayı seçiniz.</p>
+            <form id="upload-form">
+                <div class="dropZone" id="dropzone">
+                    <div class="dropZone-title">Dosya seç...</div>
+                    <div class="file-name" id="file-name-display">Henüz dosya seçilmedi</div>
+                    <input type="file" id="file-input" style="display:none;" required>
+                </div>
+                <button type="submit" class="btn-scan" id="btn-scan">Taramayı başlat</button>
+            </form>
+            <div class="result-section">
+                <h6>Tarama sonucu</h6>
+                <div id="resultArea" class="alert-default">
+                    sonuc buraya gelecek.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
