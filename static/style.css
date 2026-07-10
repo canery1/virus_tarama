@@ -168,3 +168,9 @@ body {
         background-position: -500px 250px, -250px -100px, 0 0;
     }
 }
+
+/* Dropzone için sürükleme sırasında görsel geri bildirim */
+.dropZone.drag-over {
+    border-color: #0d47a1; /* Daha koyu bir mavi veya farklı bir renk */
+    background-color: #e3f2fd; /* Hafif mavi arka plan */
+}

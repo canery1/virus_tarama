@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antivirüs Dosya Tarama</title>
+    <!-- CSS dosyasını Flask'in url_for fonksiyonu ile bağlıyoruz -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main">
+        <!-- 1. Başlık Alanı -->
+        <div class="main-title">
+            <p>Güvenli Dosya Tarayıcı</p>
+        </div>
+
+        <!-- 2. İçerik Alanı -->
+        <div class="card-body">
+            <!-- Bilgi Metni Kutusu -->
+            <div class="info-text">
+                Taramak istediğiniz dosyayı aşağıdaki alana sürükleyin veya tıklayarak seçin.
+            </div>
+
+            <!-- Dosya Yükleme Formu -->
+            <form id="upload-form">
+                <!-- Dosya Seçme Alanı -->
+                <div class="dropZone">
+                    <p class="dropZone-title">Dosyayı Buraya Sürükleyin</p>
+                    <p class="file-name">veya seçmek için tıklayın</p>
+                    <!-- Gerçek dosya input'u genellikle gizlenir ve kutuya tıklama ile tetiklenir -->
+                    <input type="file" id="file-input" hidden>
+                </div>
+
+                <!-- Tarama Butonu -->
+                <button type="submit" class="btn-scan">Taramayı Başlat</button>
+            </form>
+
+            <!-- Sonuç Bölümü -->
+            <div class="result-section">
+                <h6>TARAMA SONUCU</h6>
+                <div id="result-area" class="alert-default">
+                    Tarama sonucu burada görünecektir.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
