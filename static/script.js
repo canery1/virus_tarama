@@ -1,9 +1,11 @@
 const uploadForm = document.getElementById("upload-form");  
 const fileInput = document.getElementById("file-input");
-const resultArea = document.getElementById("result-area"); // Artık HTML ile uyumlu
+const resultArea = document.getElementById("result-area");
 const dropZone = document.querySelector(".dropZone");
 const fileNameDisplay = document.querySelector(".file-name");
-
+const loadingContainer = document.getElementById("loadingContainer"); // Yükleme animasyonu konteyneri
+const resultSection = document.querySelector(".result-section"); // Sonuç bölümü konteyneri
+ 
 let currentSelectedFile = null; // Yeni: Seçilen dosyayı tutacak değişken
 
 // Dosya seçme kutusuna tıklandığında gizli input'u tetikle
@@ -61,12 +63,11 @@ uploadForm.addEventListener('submit', function(event){
     const formData = new FormData(); 
     formData.append("file", currentSelectedFile); // currentSelectedFile değişkenini kullan
 
-
-    //arayüzü "yükleniyor" moduna almak için 
-    //dosya yüklenirken kullanıcıya yükleme durumunu bildiriyoruz.
-
-    resultArea.className = "alert-loading"; // CSS ile uyumlu hale getirildi
-    resultArea.innerHTML = `<strong>${currentSelectedFile.name}</strong> yükleniyor...`; // Template literal için backtick kullanıldı
+    // Tarama başlamadan önce arayüzü güncelle
+    // Sonuç bölümünü gizle ve yükleme animasyonunu göster.
+    resultSection.style.display = 'none';
+    loadingContainer.style.display = 'block';
+    // Eski "yükleniyor" mesajını kaldırdık çünkü artık kendi konteynerimiz var.
 
     //fetch yola cikiyor 
     //arka planda pythona /tarama rotasına gonderiliyor
@@ -103,4 +104,10 @@ uploadForm.addEventListener('submit', function(event){
         resultArea.className = "alert-danger"; // CSS ile uyumlu hale getirildi
         resultArea.innerHTML = "Sunucu bağlantısı kurulamadı! Lütfen arka plan sunucusunun çalıştığından emin olun.";
      })
-}); // Event listener'ın kapanış parantezi eklendi
+    .finally(() => {
+        // Tarama işlemi bittiğinde (başarılı veya hatalı), arayüzü eski haline getir.
+        // Yükleme animasyonunu gizle ve sonuç bölümünü tekrar göster.
+        loadingContainer.style.display = 'none';
+        resultSection.style.display = 'block';
+    });
+});

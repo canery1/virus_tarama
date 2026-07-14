@@ -1,14 +1,18 @@
 from flask import Flask, render_template, request, jsonify
+from werkzeug.exceptions import RequestEntityTooLarge
 import clamd
-import os
 
 app = Flask(__name__)
 
-#geçici klasor adi gerekli
-#dosyaların taranabilmesi için diske kaydetmemiz lazım
-UPLOAD_FOLDER = 'gecici_klasor'
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
+# Yüklenecek maksimum dosya boyutunu 100 MB olarak ayarlayalım.
+app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024
+
+# Dosya boyutu limitini aşan istekler için özel bir hata yakalayıcı.
+# Bu, kullanıcıya "Dosya çok büyük" gibi anlamlı bir mesaj göstermemizi sağlar.
+@app.errorhandler(413)
+@app.errorhandler(RequestEntityTooLarge)
+def handle_request_entity_too_large(e):
+    return jsonify({'status': 'danger', 'message': 'Dosya boyutu 100 MB limitini aşıyor!'}), 413
 
 @app.route('/')
 def index():
